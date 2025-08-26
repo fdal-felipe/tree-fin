@@ -1,0 +1,37 @@
+<table class="table table-hover" id="tabela">
+    <thead >
+        <tr >
+            <th id="th1">Receita</th>
+            <th id="th1">Essencial</th>
+            <th id="th1">Investimento</th>
+            <th id="th1">Não essencial</th>
+            <th id="th1">Inesperado (emergência)</th>    
+            <th id="th1">Data</th>  
+            <th id="th1"></th>  
+            <th id="th1"></th>  
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr *ngFor="let planejamento of planejamentos">
+            <td id="td1">{{planejamento.receita | currency : 'BRL'}}</td>
+            <td id="td1">{{planejamento.essencial | currency : 'BRL'}}</td>
+            <td id="td1"><strong>{{planejamento.investimento | currency: 'BRL'}}</strong></td>
+            <td id="td1">{{planejamento.naoEssencial | currency: 'BRL'}}</td>
+            <td id="td1">{{planejamento.inesperado | currency: 'BRL'}}</td>
+            <td id="td1">{{planejamento.data | date: 'dd/MM/yyyy'}}</td>
+            <td id="td1">
+                <button routerLink="/planejamento/{{planejamento.id}}" class="btn btn-outline-info">
+                    <i class="bi bi-graph-up-arrow"></i>
+                </button>
+            </td>
+            <td id="td1">
+                <button type="reset" class="btn btn-outline-danger" (click)="excluir(planejamento.id)">
+                    <i class="bi bi-trash3"></i>
+                </button>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+<!--  -->

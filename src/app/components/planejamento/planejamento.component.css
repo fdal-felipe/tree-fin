@@ -1,0 +1,52 @@
+.title {
+  font-size: 45px;
+  color: #5a5b5b;
+  line-height: 1;
+  margin-top: 20px;
+  margin-left: 180px;
+}
+
+#spanSaude {
+  font-size: x-large;
+  font-weight: bold;
+  text-decoration: underline;
+
+}
+
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 85vh;
+  font-size: large;
+}
+
+.main-card,
+.sec-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 50px;
+  border-width: 2px;
+  border-style: inset;
+}
+
+.card {
+  background-color: rgba(255, 255, 255, 0.8);
+  border-radius: 10px;
+  padding: 10px;
+  margin: 10px 0;
+  text-align: center;
+}
+
+
+.chart-container {
+  width: 500px;
+  height: 500px;
+  background-color: rgba(255, 255, 255, 0.8);
+  border-radius: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 100px;
+}

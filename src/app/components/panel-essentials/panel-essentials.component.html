@@ -1,0 +1,98 @@
+<div class="main">
+  <div class="title">
+    <p>Calcule seu custo essencial: </p>
+  </div>
+
+  <div class="containerInp">
+    <div class="row g-1 mx-auto" id="inputs">
+      <div class="col-md-6 form-group">
+        <label style="font-family: 'Poppins', sans-serif;" for="inputResidencia" class="form-label">Residência</label>
+        <i class="bi bi-info-circle icone-info" mat-raised-button #tooltip="matTooltip"
+          matTooltip="Aluguel, condomínio, IPTU, manutenções, etc." matTooltipHideDelay="0" matTooltipPosition="right"
+          aria-label="#"></i>
+        <div class="input-group custom-input">
+          <span class="input-group-text">R$</span>
+          <input type="number" class="form-control" id="inputResidencia"
+            (keyup)="calculateEssentials(); residencia = checkDecimals(residencia);" [(ngModel)]="residencia">
+        </div>
+      </div>
+
+      <div class="col-md-6 form-group">
+        <label for="inputServicos" class="form-label">Serviços</label>
+        <i class="bi bi-info-circle icone-info" mat-raised-button #tooltip="matTooltip"
+          matTooltip="Água, luz, gás e internet." matTooltipHideDelay="0" matTooltipPosition="right" aria-label="#"></i>
+        <div class="input-group custom-input">
+          <span class="input-group-text">R$</span>
+          <input type="number" class="form-control" id="inputServicos"
+            (keyup)="calculateEssentials(); servicos = checkDecimals(servicos)" [(ngModel)]="servicos">
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-1 mx-auto" id="inputs">
+      <div class="col-md-6 form-group">
+        <label for="inputEducacao" class="form-label">Educação</label>
+        <i class="bi bi-info-circle icone-info" mat-raised-button #tooltip="matTooltip"
+          matTooltip="Escola, cursos, faculdade, etc." matTooltipHideDelay="0" matTooltipPosition="right"
+          aria-label="#"></i>
+        <div class="input-group custom-input">
+          <span class="input-group-text">R$</span>
+          <input type="number" class="form-control" id="inputEducacao"
+            (keyup)="calculateEssentials(); educacao = checkDecimals(educacao)" [(ngModel)]="educacao">
+        </div>
+      </div>
+
+      <div class="col-md-6 form-group">
+        <label for="inputSaude" class="form-label">Saúde</label>
+        <i class="bi bi-info-circle icone-info" mat-raised-button #tooltip="matTooltip"
+          matTooltip="Plano médico, remédios, tratamentos, etc." matTooltipHideDelay="0" matTooltipPosition="right"
+          aria-label="#"></i>
+        <div class="input-group custom-input">
+          <span class="input-group-text">R$</span>
+          <input type="number" class="form-control" id="inputSaude"
+            (keyup)="calculateEssentials(); saude = checkDecimals(saude)" [(ngModel)]="saude">
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-1 mx-auto" id="inputs">
+      <div class="col-md-6 form-group">
+        <label for="inputAlimentacao" class="form-label">Alimentação</label>
+        <i class="bi bi-info-circle icone-info" mat-raised-button #tooltip="matTooltip"
+          matTooltip="Mercado e restaurantes." matTooltipHideDelay="0" matTooltipPosition="right" aria-label="#"></i>
+        <div class="input-group custom-input">
+          <span class="input-group-text">R$</span>
+          <input type="number" class="form-control" id="inputAlimentacao"
+            (keyup)="calculateEssentials(); alimentacao = checkDecimals(alimentacao); " [(ngModel)]="alimentacao">
+        </div>
+      </div>
+
+      <div class="col-md-6 form-group">
+        <label for="inputTransporte" class="form-label">Transporte</label>
+        <i class="bi bi-info-circle icone-info" mat-raised-button #tooltip="matTooltip"
+          matTooltip="Passagens, aplicativos de locomoção (cuidado com gastos não essenciais neste caso), etc."
+          matTooltipHideDelay="0" matTooltipPosition="right" aria-label="#"></i>
+        <div class="input-group custom-input">
+          <span class="input-group-text">R$</span>
+          <input type="number" class="form-control" id="inputTransporte"
+            (keyup)="calculateEssentials(); transporte = checkDecimals(transporte)" [(ngModel)]="transporte">
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-1 mx-auto" id="inputs">
+      <div class="col-md-6 form-group">
+        <label for="total" class="form-label">Total: </label>
+        <div class="input-group custom-input">
+          <span style="color: aliceblue;" class="input-group-text" id="inpTotal">R$</span>
+          <input type="number" style="color: aliceblue;" class="form-control" id="inpTotal" disabled="true"
+            [(ngModel)]="total">
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <button type="button" mat-raised-button color="primary" id="btn-voltar" (click)="goPanel()">Voltar</button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,80 @@
+.container {
+    display: flex;
+    width: 100%;
+}
+
+.text-container {
+    flex: 1;
+    padding: 20px;
+    margin-top: 80px;
+    margin-right: 80px;
+    margin-left: 80px;
+}
+
+.title {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.title p {
+    font-size: 60px;
+    color: #5a5b5b;
+    line-height: 1;
+}
+
+#fac {
+    font-size: 60px;
+    color: rgb(66, 133, 66);
+}
+
+#inputs label,
+i,
+span {
+    color: #5a5b5b;
+    font-size: large;
+}
+
+#inputs {
+    margin-top: 50px;
+    border-radius: 40px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 500px;
+}
+
+.custom-input {
+    width: 100%;
+}
+
+.lnk {
+    font-size: 11px;
+    color: #27ad3d;
+}
+
+#btn-calcular {
+    width: 50%;
+    margin-top: 20px;
+    font-family: Poppins;
+}
+
+.icone-info {
+    padding-left: 5px;
+}
+
+@media (max-width: 576px) {
+    .title h5 {
+        font-size: 30px;
+    }
+
+    #inputs {
+        width: 90%;
+    }
+
+    .btn-calcular {
+        width: 100%;
+    }
+}

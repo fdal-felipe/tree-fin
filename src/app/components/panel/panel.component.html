@@ -1,0 +1,40 @@
+<div class="container">
+
+    <div class="text-container">
+        <div class="title">
+            <p>Planeje com <span id="fac">facilidade</span> seus gastos deste mês.</p>
+        </div>
+    </div>
+
+    <div style="background-color: rgba(255, 255, 255, 0.8);" class="row g-1 mx-auto" id="inputs">
+        <div class="col-md-7 form-group">
+            <label for="inputReceita" class="form-label">Receita total</label>
+            <i class="bi bi-info-circle icone-info" mat-raised-button #tooltip="matTooltip"
+                matTooltip="Salário, vale alimentação, vale transporte, vendas pessoais, etc." matTooltipHideDelay="0"
+                matTooltipPosition="right" aria-label="#"></i>
+            <div class="input-group custom-input">
+                <span class="input-group-text">R$</span>
+                <input type="number" class="form-control" id="inputReceita" [(ngModel)]="planejamento.receita"
+                    (keyup)="planejamento.receita = checkDecimals(planejamento.receita)">
+            </div>
+        </div>
+        <div style="gap: 12px;">
+            <hr>
+        </div>
+        <div class="col-md-7 form-group">
+            <label for="inputEssencial" class="form-label">Custo essencial total</label>
+            <i class="bi bi-info-circle icone-info" mat-raised-button #tooltip="matTooltip"
+                matTooltip="Aluguel, água, luz, alimentação, saúde, transporte, etc." matTooltipHideDelay="0"
+                matTooltipPosition="right" aria-label="#"></i>
+            <div class="input-group custom-input">
+                <span class="input-group-text">R$</span>
+                <input type="number" class="form-control" id="inputEssencial" [(ngModel)]="planejamento.essencial"
+                    (keyup)="planejamento.essencial = checkDecimals(planejamento.essencial)">
+            </div>
+            <a (click)="goEssential()"
+                class="link-primary link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover lnk">Não sei meu custo essencial</a>
+        </div>
+        <button type="button" mat-raised-button color="primary" id="btn-calcular"
+            (click)="calculate(planejamento)">Calcular</button>
+    </div>
+</div>

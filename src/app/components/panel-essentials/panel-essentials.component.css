@@ -1,0 +1,52 @@
+.title {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+}
+
+.title p {
+    font-size: 40px;
+    color: #5a5b5b;
+    line-height: 1;
+}
+
+.containerInp {
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 40px;
+}
+
+.main label, i, span {
+    color: #5a5b5b;
+    font-size: large;
+}
+
+.main {
+    margin: 30px 200px 450px 200px;
+}
+
+#inputs {
+    border-radius: 40px;
+    padding: 15px;
+    justify-content: center;
+    width: 80%;
+}
+
+.custom-input {
+    width: 90%;
+}
+
+.icone-info {
+    padding-left: 5px;
+}
+
+#btn-voltar {
+    width: 50%;
+    margin-top: 28px;
+    font-family: Poppins;
+}
+
+#inpTotal { 
+    background-color: rgb(0,0,139, 0.6);
+    border-color: rgb(0,0,139);
+    height: 45px;
+}

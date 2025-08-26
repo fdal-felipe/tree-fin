@@ -1,0 +1,56 @@
+<div class="title">
+    <p>Seu planejamento para este mês: </p>
+</div>
+<div class="saude" style="margin-left: 560px;">
+    <p>Saúde financeira: 
+        <span id="spanSaude" style="color: rgb(139,0,0)" *ngIf="percentEssencial > 55;">Crítica <i class="bi bi-info-circle icone-info" mat-raised-button #tooltip="matTooltip"
+            matTooltip="Reduza alguns dos seus custos essenciais, negocie planos de internet, consiga bolsas educacionais, economize nas contas de casa, aumente sua receita, etc."
+            matTooltipHideDelay="0" matTooltipPosition="right" aria-label="#"></i></span>
+        <span id="spanSaude" style="color: rgb(255,140,0)" *ngIf="percentEssencial > 50 && percentEssencial < 55;">Moderada <i class="bi bi-info-circle icone-info" mat-raised-button #tooltip="matTooltip"
+            matTooltip="Aumente sua receita, invista na sua capacidade de ganhar mais, crie seu próprio negócio para gerar renda extra, estude, etc."
+            matTooltipHideDelay="0" matTooltipPosition="right" aria-label="#"></i></span>
+        <span id="spanSaude" style="color: rgb(0,100,0)" *ngIf="percentEssencial <= 50;">Saudável <i class="bi bi-info-circle icone-info" mat-raised-button #tooltip="matTooltip"
+            matTooltip="Mantenha a consistência, você colherá bons frutos no futuro."
+            matTooltipHideDelay="0" matTooltipPosition="right" aria-label="#"></i></span>
+    </p>
+    
+</div>
+<div class="container">
+
+
+    <div class="top-cards">
+        <div class="card main-card" style="border-color: rgb(0,100,0);">
+            <p>Investimento <i class="bi bi-info-circle icone-info" mat-raised-button #tooltip="matTooltip"
+                    matTooltip="Ações, renda fixa, fundos imobiliários, tesouros, criptomoedas, ações estrangeiras, próprio negócio, etc. (Diversifique sua carteira)."
+                    matTooltipHideDelay="0" matTooltipPosition="right" aria-label="#"></i></p>
+            <p style="font-size: x-large;">{{planejamento.investimento | currency: 'BRL'}}</p>
+        </div>
+        <div class="card main-card" style="border-color: rgb(255,140,0);">
+            <p>Não Essencial <i class="bi bi-info-circle icone-info" mat-raised-button #tooltip="matTooltip"
+                    matTooltip="Festas, presentes, roupas, maquiagem, perfume, assinaturas (streaming), etc. (Itens que conseguimos viver sem)."
+                    matTooltipHideDelay="0" matTooltipPosition="right" aria-label="#"></i></p>
+            <p style="font-size: x-large;">{{planejamento.naoEssencial | currency: 'BRL'}}</p>
+        </div>
+        <div class="card main-card" style="border-color: rgb(139,0,0);">
+            <p>Inesperado <i class="bi bi-info-circle icone-info" mat-raised-button #tooltip="matTooltip"
+                    matTooltip="Consulta, veterinário, manutenção veicular, etc. (Emergências)." matTooltipHideDelay="0"
+                    matTooltipPosition="right" aria-label="#"></i></p>
+            <p style="font-size: x-large;">{{planejamento.inesperado | currency: 'BRL'}}</p>
+        </div>
+
+        <div class="card sec-card" style="border-color: rgb(6, 137, 219);">
+            <p>Receita</p>
+            <p>{{planejamento.receita | currency: 'BRL'}}</p>
+        </div>
+        <div class="card sec-card" style="border-color: rgb(0,0,139);">
+            <p>Essencial</p>
+            <p>{{planejamento.essencial | currency: 'BRL'}}</p>
+        </div>
+    </div>
+
+
+    <div class="chart-container">
+        <canvas baseChart class="chart" [data]="polarAreaChartData" [legend]="polarAreaLegend"
+            [type]="polarAreaChartType"></canvas>
+    </div>
+</div>

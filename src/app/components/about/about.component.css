@@ -1,0 +1,13 @@
+p {
+    font-size: large;
+}
+
+p, h2 {
+    font-family: Poppins;
+    color: #5a5b5b;
+}
+
+h2 {
+    font-weight: bold;
+}
+
